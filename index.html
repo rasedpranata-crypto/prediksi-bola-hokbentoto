@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Utama</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* HEADER LIGA (ORANGE GRADIENT) */
+            --league-orange-dark: #e67e00;
+            --league-orange-light: #f39c12;
+
+            /* BAR KOLOM (GOLD) */
+            --gold-main: #d4af37;
+            --gold-dark: #c9a21a;
+
+            /* BACKGROUND ISI */
+            --bg-gray-dark: #6f6b6d;
+            --bg-gray: #7a7678;
+
+            /* TEXT */
+            --text-white: #ffffff;
+            --text-soft: #f2f2f2;
+
+            /* ACCURACY BADGE */
+            --green-accuracy: #6fbf73;
+            --score-green: #2ecc71;
+            --score-green-dark: #27ae60;
+        }
+
+        /* Menggunakan font Poppins untuk desain modern */
+        body {
+            background: #000;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-white);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Efek salju tebal tanpa henti */
+        .snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            background-color: var(--text-white);
+            border-radius: 50%;
+            opacity: 0.8;
+            animation-name: fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        .snowflake.small {
+            width: 4px;
+            height: 4px;
+        }
+
+        .snowflake.medium {
+            width: 7px;
+            height: 7px;
+        }
+
+        .snowflake.large {
+            width: 10px;
+            height: 10px;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(120vh) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+
+        /* Sidebar dengan tema emas dan hitam */
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: linear-gradient(180deg, #111, #000);
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 30px;
+            box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            z-index: 100;
+            border-right: 2px solid var(--gold-main);
+        }
+
+        .sidebar .logo h2 {
+            color: var(--gold-main);
+            margin-bottom: 40px;
+            font-size: 24px;
+            font-weight: 600;
+            text-shadow: 0 0 10px var(--gold-main);
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 1px solid var(--gold-main);
+        }
+
+        .sidebar nav ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar nav ul li {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        /* Menu card style untuk sidebar items */
+        .sidebar .menu-item {
+            width: 200px;
+            height: 70px;
+            background: linear-gradient(180deg, #111, #000);
+            border-radius: 15px;
+            border: 2px solid var(--gold-main);
+            box-shadow:
+                0 0 10px var(--gold-main),
+                inset 0 0 15px rgba(245, 197, 66, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            margin: 0 auto;
+            text-decoration: none;
+            color: var(--gold-main);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar .menu-item:hover {
+            transform: translateY(-3px);
+            box-shadow:
+                0 0 15px var(--gold-main),
+                inset 0 0 20px rgba(245, 197, 66, 0.5);
+            border-color: #f5c542;
+        }
+
+        .sidebar .menu-item .icon {
+            font-size: 28px;
+            color: #ffd86b;
+            text-shadow: 0 0 10px #ffcc33;
+            min-width: 30px;
+        }
+
+        .sidebar .menu-item .title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #f5c542;
+            text-shadow:
+                0 0 5px #ffcc33,
+                0 0 15px rgba(255, 204, 51, 0.8);
+        }
+
+        /* Content Area */
+        .content {
+            margin-left: 250px;
+            padding: 40px;
+            transition: margin-left 0.3s ease;
+            position: relative;
+            z-index: 1;
+            background: rgba(0, 0, 0, 0.8);
+            min-height: 100vh;
+        }
+
+        /* Section dengan tema emas */
+        .section {
+            background: linear-gradient(180deg, #111, #000);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow:
+                0 0 15px var(--gold-main),
+                inset 0 0 20px rgba(245, 197, 66, 0.1);
+            margin-bottom: 40px;
+            border: 2px solid var(--gold-main);
+            color: var(--text-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section h2 {
+            font-size: 28px;
+            color: var(--gold-main);
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px var(--gold-main);
+            border-bottom: 2px solid var(--gold-main);
+            padding-bottom: 10px;
+        }
+
+        .section p {
+            font-size: 16px;
+            color: var(--text-soft);
+            line-height: 1.6;
+        }
+
+        /* Responsif untuk tampilan kecil */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .content {
+                margin-left: 200px;
+            }
+            
+            .sidebar .menu-item {
+                width: 170px;
+                height: 60px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                padding: 10px;
+                position: relative;
+            }
+
+            .content {
+                margin-left: 0;
+            }
+            
+            .sidebar .menu-item {
+                width: 90%;
+                height: 60px;
+            }
+        }
+
+        /* Styling for the prediction form */
+        .form-container {
+            margin: 0 auto;
+            text-align: center;
+            width: 70%;
+            padding: 25px;
+            background: linear-gradient(180deg, #111, #000);
+            border-radius: 15px;
+            box-shadow:
+                0 0 15px var(--gold-main),
+                inset 0 0 20px rgba(245, 197, 66, 0.1);
+            border: 2px solid var(--gold-main);
+            position: relative;
+        }
+
+        .form-container textarea {
+            width: 100%;
+            padding: 15px;
+            margin: 15px 0;
+            border: 2px solid var(--gold-main);
+            border-radius: 10px;
+            font-size: 16px;
+            min-height: 150px;
+            background: rgba(0, 0, 0, 0.7);
+            color: var(--text-white);
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-container textarea:focus {
+            outline: none;
+            box-shadow: 0 0 10px var(--gold-main);
+            border-color: #f5c542;
+        }
+
+        .form-container button {
+            padding: 12px 25px;
+            background: linear-gradient(180deg, #222, #111);
+            color: var(--gold-main);
+            border: 2px solid var(--gold-main);
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+            margin-right: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px var(--gold-main);
+        }
+
+        .form-container button:hover {
+            background: linear-gradient(180deg, var(--gold-main), #b89500);
+            color: #000;
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px var(--gold-main);
+            text-shadow: none;
+        }
+
+        .output {
+            margin-top: 30px;
+            text-align: center;
+            color: var(--gold-main);
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            background: linear-gradient(180deg, #111, #000);
+            border-radius: 15px;
+            box-shadow:
+                0 0 15px var(--gold-main),
+                inset 0 0 20px rgba(245, 197, 66, 0.1);
+            border: 2px solid var(--gold-main);
+            position: relative;
+        }
+
+        .liga {
+            font-weight: bold;
+            font-size: 24px;
+            text-transform: uppercase;
+            margin-top: 20px;
+            padding: 15px;
+            border-bottom: 2px solid var(--gold-main);
+            background: linear-gradient(45deg, var(--league-orange-dark), var(--league-orange-light));
+            color: var(--text-white);
+            border-radius: 8px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .pertandingan {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 18px;
+            color: var(--text-soft);
+            margin-top: 15px;
+        }
+
+        .pertandingan div {
+            background: linear-gradient(180deg, var(--bg-gray-dark), var(--bg-gray));
+            padding: 12px 20px;
+            margin: 8px 0;
+            border-radius: 10px;
+            width: 70%;
+            text-align: center;
+            border: 1px solid var(--gold-main);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pertandingan div:hover {
+            background: linear-gradient(180deg, var(--gold-main), var(--gold-dark));
+            color: #000;
+            transform: translateY(-3px);
+            box-shadow: 0 0 10px var(--gold-main);
+        }
+
+        .copy-btn {
+            padding: 12px 25px;
+            background: linear-gradient(180deg, #222, #111);
+            color: var(--gold-main);
+            border: 2px solid var(--gold-main);
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px var(--gold-main);
+        }
+
+        .copy-btn:hover {
+            background: linear-gradient(180deg, var(--gold-main), #b89500);
+            color: #000;
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px var(--gold-main);
+            text-shadow: none;
+        }
+
+        /* Marquee style */
+        .marquee {
+            overflow: hidden;
+            white-space: nowrap;
+            background: linear-gradient(180deg, #111, #000);
+            color: var(--gold-main);
+            padding: 15px 0;
+            font-size: 18px;
+            font-weight: bold;
+            border: 2px solid var(--gold-main);
+            border-radius: 10px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .marquee::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(245, 197, 66, 0.1), transparent);
+            pointer-events: none;
+        }
+
+        .marquee p {
+            display: inline-block;
+            animation: marquee 40s linear infinite;
+            padding-left: 100%;
+            text-shadow: 0 0 10px var(--gold-main);
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Accuracy badge */
+        .accuracy-badge {
+            display: inline-block;
+            background: var(--green-accuracy);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-left: 10px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Gaya untuk kolom skor */
+        .score-green {
+            color: var(--score-green) !important;
+            font-weight: bold !important;
+            text-shadow: 0 0 5px var(--score-green) !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Container untuk efek salju tebal -->
+    <div id="snow-container" class="snow-container"></div>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar">
+        <div class="logo">
+            <h2>Dashboard RASED_PRANATA</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" class="menu-item" onclick="showSection('dashboard')">
+                    <i class="fas fa-tachometer-alt icon"></i>
+                    <span class="title">Dashboard</span>
+                </a></li>
+                <li><a href="#" class="menu-item" onclick="showSection('prediksiBola')">
+                    <i class="fas fa-futbol icon"></i>
+                    <span class="title">Prediksi Bola</span>
+                </a></li>
+                <li><a href="#" class="menu-item" onclick="showSection('pengisianTeks')">
+                    <i class="fas fa-edit icon"></i>
+                    <span class="title">Pengisian Teks Bola</span>
+                </a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Content Area -->
+    <div class="content">
+        <!-- Bagian Dashboard Utama -->
+        <section id="dashboard" class="section">
+            <h2>Selamat Datang di Dashboard RASED_PRANATA</h2>
+            <p>Ini adalah halaman utama dashboard dengan beberapa menu untuk mengakses berbagai bagian.</p>
+            <p>Gunakan menu di sebelah kiri untuk navigasi ke berbagai fitur yang tersedia.</p>
+        </section>
+
+        <!-- Bagian Prediksi Bola -->
+        <section id="prediksiBola" class="section" style="display:none;">
+            <h2>Prediksi Bola <span class="accuracy-badge">95% Akurasi</span></h2>
+            <p>Gunakan fitur ini untuk menghasilkan prediksi bola dalam format tabel yang menarik.</p>
+            <div id="prediksiSection">
+                <h2>Prediksi Bola Hari Ini</h2>
+                <div class="marquee">
+                    <p>PREDIKSI BOLA TERUPDATE! Daftar di HOKBENTOTO dan nikmati pengalaman taruhan yang seru dengan peluang besar!</p>
+                </div>
+                <div class="form-container">
+                    <textarea id="inputData" placeholder="Masukkan prediksi bola... (Format: NAMA LIGA, kemudian baris berikutnya: tanggal waktu VS pertandingan)"></textarea><br>
+                    <button onclick="generateTable()">Generate Tabel</button>
+                    <button onclick="showHtmlCode()">Tampilkan HTML Tabel</button>
+                    <button onclick="copyHtmlCode()">Copy HTML Tabel</button>
+                </div>
+                <div id="outputTable" class="output"></div>
+                <pre id="htmlCode" style="display:none; background:linear-gradient(180deg, #111, #000); color:var(--gold-main); padding:15px; border-radius:8px; border:2px solid var(--gold-main);"></pre>
+            </div>
+        </section>
+
+        <!-- Bagian Pengisian Teks Bola -->
+        <section id="pengisianTeks" class="section" style="display:none;">
+            <h2>Pengisian Jadwal Pertandingan Sepak Bola</h2>
+            <p>Masukkan jadwal pertandingan bola dengan format yang benar untuk menghasilkan tampilan yang rapi.</p>
+            <div class="form-container">
+                <label for="jadwalInput" style="color:var(--gold-main); font-weight:600; display:block; margin-bottom:10px;">Masukkan Jadwal Pertandingan:</label>
+                <textarea id="jadwalInput" placeholder="Contoh format:
+Premier League
+21/01 20:30 WIB Manchester United VS Liverpool 2 : 1
+21/01 23:00 WIB Chelsea VS Arsenal 1 : 1
+
+La Liga
+22/01 03:00 WIB Barcelona VS Real Madrid 3 : 2"></textarea>
+                <button onclick="prosesInput()">Proses Jadwal</button>
+            </div>
+            <div style="text-align:center;">
+                <button class="copy-btn" onclick="copyToClipboard()">Salin Hasil</button>
+            </div>
+            <div id="output" class="output"></div>
+        </section>
+    </div>
+
+    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+    <script>
+        // Fungsi untuk membuat efek salju tebal tanpa henti
+        function createSnowfall() {
+            const snowContainer = document.getElementById("snow-container");
+            const snowflakeCount = 200;
+            
+            for (let i = 0; i < snowflakeCount; i++) {
+                setTimeout(() => {
+                    const snowflake = document.createElement("div");
+                    const size = Math.random() * 10 + 3;
+                    const startPosition = Math.random() * 100;
+                    const fallDuration = Math.random() * 8 + 4;
+                    const fallDelay = Math.random() * 3;
+                    const opacity = Math.random() * 0.7 + 0.3;
+                    
+                    let sizeClass = 'medium';
+                    if (size < 5) sizeClass = 'small';
+                    if (size > 8) sizeClass = 'large';
+                    
+                    snowflake.className = `snowflake ${sizeClass}`;
+                    snowflake.style.left = `${startPosition}vw`;
+                    snowflake.style.opacity = opacity;
+                    snowflake.style.animationDuration = `${fallDuration}s`;
+                    snowflake.style.animationDelay = `${fallDelay}s`;
+                    snowflake.style.filter = `blur(${Math.random()}px)`;
+                    
+                    snowContainer.appendChild(snowflake);
+                    
+                    const resetSnowflake = () => {
+                        if (snowflake.parentNode) {
+                            snowflake.style.top = '-20px';
+                            snowflake.style.left = `${Math.random() * 100}vw`;
+                            snowflake.style.opacity = Math.random() * 0.7 + 0.3;
+                            snowflake.style.animationDuration = `${Math.random() * 8 + 4}s`;
+                        }
+                    };
+                    
+                    setInterval(resetSnowflake, (fallDuration + fallDelay) * 1000);
+                    
+                }, i * 50);
+            }
+            
+            setInterval(() => {
+                if (snowContainer.children.length < 250) {
+                    const snowflake = document.createElement("div");
+                    const size = Math.random() * 10 + 3;
+                    const sizeClass = size < 5 ? 'small' : size > 8 ? 'large' : 'medium';
+                    
+                    snowflake.className = `snowflake ${sizeClass}`;
+                    snowflake.style.left = `${Math.random() * 100}vw`;
+                    snowflake.style.opacity = Math.random() * 0.7 + 0.3;
+                    snowflake.style.animationDuration = `${Math.random() * 8 + 4}s`;
+                    snowflake.style.filter = `blur(${Math.random()}px)`;
+                    
+                    snowContainer.appendChild(snowflake);
+                }
+            }, 1000);
+        }
+
+        // Fungsi untuk menampilkan section
+        function showSection(sectionId) {
+            var sections = document.querySelectorAll('.section');
+            sections.forEach(function(section) {
+                section.style.display = 'none';
+            });
+
+            var selectedSection = document.getElementById(sectionId);
+            selectedSection.style.display = 'block';
+        }
+
+        // Tampilkan dashboard secara default
+        showSection('dashboard');
+
+        // Fungsi untuk generate tabel prediksi bola
+        function generateTable() {
+            let input = document.getElementById("inputData").value.trim();
+            let lines = input.split("\n").filter(line => line.trim() !== "");
+            let tableHtml = "";
+            let currentLeague = "";
+
+            lines.forEach(line => {
+                line = line.trim();
+                if (!line.includes("VS") && line.length > 0 && !line.match(/^\d{2}\/\d{2} \d{2}:\d{2} WIB/)) {
+                    if (currentLeague) {
+                        tableHtml += "</tbody></table>";
+                    }
+                    currentLeague = `<tr><th colspan='3' style="background: linear-gradient(45deg, var(--league-orange-dark), var(--league-orange-light)); color: var(--text-white); font-size: 18px; padding: 15px; text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">${line}</th></tr>`;
+                    tableHtml += `<table style="width:100%; border-collapse:collapse; margin:20px 0; border:2px solid var(--gold-main); border-radius:10px; overflow:hidden;"><tbody>${currentLeague}
+                        <tr style="background: linear-gradient(45deg, var(--gold-dark), var(--gold-main)); color: #000; font-weight:bold;">
+                            <th style="padding:12px; border:1px solid #000;">Tanggal & Waktu</th>
+                            <th style="padding:12px; border:1px solid #000;">Pertandingan</th>
+                            <th style="padding:12px; border:1px solid #000;">Skor</th>
+                        </tr>`;
+                } else {
+                    let matchPattern = /^(\d{2}\/\d{2} \d{2}[:.]\d{2} WIB)\s+(.+?)\s+[vV][sS]\s+(.+?)\s+(\d+\s?:\s?\d+)$/;
+                    let match = line.match(matchPattern);
+                    if (match) {
+                        let date = match[1];
+                        let team1 = match[2].trim();
+                        let team2 = match[3].trim();
+                        let score = match[4];
+                        tableHtml += `<tr style="background: linear-gradient(180deg, var(--bg-gray-dark), var(--bg-gray));">
+                            <td style="padding:10px; border:1px solid var(--gold-main); color:var(--text-white)">${date}</td>
+                            <td style="padding:10px; border:1px solid var(--gold-main); color:var(--text-white)">${team1} VS ${team2}</td>
+                            <td style="padding:10px; border:1px solid var(--gold-main); color:var(--score-green); font-weight:bold; text-shadow:0 0 5px var(--score-green);">${score}</td>
+                        </tr>`;
+                    }
+                }
+            });
+
+            tableHtml += "</tbody></table>";
+            document.getElementById("outputTable").innerHTML = tableHtml;
+        }
+
+        function showHtmlCode() {
+            const currentDate = new Date();
+            const daysOfWeek = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+            const monthsOfYear = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            
+            const dayOfWeek = daysOfWeek[currentDate.getDay()];
+            const day = currentDate.getDate().toString().padStart(2, '0');
+            const month = monthsOfYear[currentDate.getMonth()];
+            const year = currentDate.getFullYear();
+            
+            const formattedDate = `${dayOfWeek}, ${day} ${month} ${year}`;
+
+            let tableContent = document.getElementById("outputTable").innerHTML;
+            
+            let styleContent = `<style>
+    :root {
+        --league-orange-dark: #e67e00;
+        --league-orange-light: #f39c12;
+        --gold-main: #d4af37;
+        --gold-dark: #c9a21a;
+        --bg-gray-dark: #6f6b6d;
+        --bg-gray: #7a7678;
+        --text-white: #ffffff;
+        --text-soft: #f2f2f2;
+        --green-accuracy: #6fbf73;
+        --score-green: #2ecc71;
+    }
+    
+    body {
+        background: #000;
+        font-family: 'Poppins', sans-serif;
+        padding: 20px;
+        color: var(--text-white);
+    }
+    
+    .date-display {
+        text-align: center;
+        font-size: 20px;
+        color: var(--gold-main);
+        background: linear-gradient(180deg, #111, #000);
+        padding: 15px;
+        border-radius: 10px;
+        margin: 20px auto;
+        width: 80%;
+        border: 2px solid var(--gold-main);
+        text-shadow: 0 0 10px var(--gold-main);
+    }
+    
+    .marquee-container {
+        overflow: hidden;
+        white-space: nowrap;
+        background: linear-gradient(180deg, #111, #000);
+        color: var(--gold-main);
+        padding: 15px 0;
+        font-size: 18px;
+        font-weight: bold;
+        border: 2px solid var(--gold-main);
+        border-radius: 10px;
+        margin: 20px 0;
+        text-shadow: 0 0 10px var(--gold-main);
+    }
+    
+    .marquee-content {
+        display: inline-block;
+        animation: marquee 40s linear infinite;
+        padding-left: 100%;
+    }
+    
+    @keyframes marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-100%); }
+    }
+    
+    table {
+        width: 90%;
+        margin: 20px auto;
+        border-collapse: collapse;
+        border: 2px solid var(--gold-main);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 0 15px var(--gold-main);
+    }
+    
+    th {
+        background: linear-gradient(45deg, var(--league-orange-dark), var(--league-orange-light));
+        color: var(--text-white);
+        text-align: center;
+        padding: 16px 20px;
+        font-size: 16px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: 1px solid #000;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+    
+    td {
+        text-align: center;
+        padding: 14px 20px;
+        font-size: 14px;
+        color: var(--text-white);
+        border: 1px solid var(--gold-main);
+    }
+    
+    tr:nth-child(even) {
+        background: linear-gradient(180deg, var(--bg-gray-dark), var(--bg-gray));
+    }
+    
+    tr:nth-child(odd) {
+        background: linear-gradient(180deg, var(--bg-gray), var(--bg-gray-dark));
+    }
+    
+    tr:hover {
+        background: linear-gradient(180deg, var(--gold-main), var(--gold-dark));
+        color: #000;
+        font-weight: bold;
+    }
+    
+    .accuracy-badge {
+        display: inline-block;
+        background: var(--green-accuracy);
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: bold;
+        margin-left: 10px;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    }
+    
+    @media (max-width: 768px) {
+        table {
+            width: 95%;
+        }
+        
+        th, td {
+            padding: 12px 14px;
+            font-size: 12px;
+        }
+        
+        .marquee-container {
+            font-size: 16px;
+        }
+    }
+</style>`;
+
+            let marqueeText = `<div class="marquee-container"><div class="marquee-content">PREDIKSI BOLA TERUPDATE ! Tunggu apa lagi? Daftar di HOKBENTOTO dan nikmati pengalaman taruhan yang seru dengan peluang besar!</div></div>`;
+
+            document.getElementById("htmlCode").style.display = "block";
+            document.getElementById("htmlCode").textContent = `<div class="date-display">${formattedDate}</div>${styleContent}${marqueeText}${tableContent}`;
+        }
+
+        function copyHtmlCode() {
+            let htmlContent = document.getElementById("htmlCode").textContent;
+            navigator.clipboard.writeText(htmlContent).then(function() {
+                alert("HTML Tabel telah disalin ke clipboard!");
+            }, function(err) {
+                alert("Gagal menyalin HTML: ", err);
+            });
+        }
+
+        // Pengisian Jadwal Pertandingan Script
+        function prosesInput() {
+            var input = document.getElementById('jadwalInput').value.trim();
+            if (input === "") {
+                alert("Harap lengkapi kolom input!");
+                return;
+            }
+            var ligaArray = input.split(/\n{2,}/);
+            var outputHTML = '';
+            ligaArray.forEach(function(ligaText) {
+                var lines = ligaText.trim().split('\n');
+                var namaLiga = lines[0].trim();
+                var jadwal = lines.slice(1);
+                outputHTML += `<div class="liga">${namaLiga}</div><div class="pertandingan">`;
+                jadwal.forEach(match => {
+                    match = match.replace(/\bvs\b/gi, 'VS');
+                    match = match.replace(/(\d+)\s*-\s*(\d+)/g, '$1 : $2');
+                    outputHTML += `<div>${match}</div>`;
+                });
+                outputHTML += `</div><br>`;
+            });
+            document.getElementById('output').innerHTML = outputHTML;
+        }
+
+        function copyToClipboard() {
+            var result = document.getElementById('output').innerText;
+            if (result && result.trim() !== "") {
+                navigator.clipboard.writeText(result).then(function() {
+                    alert("Hasil berhasil disalin ke clipboard!");
+                }, function(err) {
+                    // Fallback untuk browser lama
+                    var textarea = document.createElement('textarea');
+                    textarea.value = result;
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    alert("Hasil berhasil disalin!");
+                });
+            } else {
+                alert("Tidak ada hasil untuk disalin. Silakan proses jadwal terlebih dahulu.");
+            }
+        }
+
+        // Mulai efek salju saat halaman dimuat
+        window.onload = function() {
+            createSnowfall();
+        };
+    </script>
+</body>
+</html>
